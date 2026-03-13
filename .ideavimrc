@@ -49,6 +49,16 @@ map <Leader>gco <Action>(GitCheckoutFromInputAction)
 map <Leader>gcm <Action>(CheckinProject)
 map <Leader>gb <Action>(Git.Branches)
 
+" Github copilot
+map <Leader>gci <Action>(copilot.chat.inline)
+map <Leader>gcs <Action>(copilot.chat.show)
+map <Leader>gcx <Action>(copilot.chat.hide)
+
+
+
+
+map gh <Action>(ShowHoverInfo)
+
 " Debugging
 map <Leader>db <Action>(ToggleLineBreakpoint)
 map <Leader>dr <Action>(Resume)
@@ -56,10 +66,11 @@ map <Leader>dn <Action>(StepOver)
 map <Leader>di <Action>(StepInto)
 map <Leader>do <Action>(StepOut)
 map <Leader>dc <Action>(RunToCursor)
+map <Leader>dp <Action>(Stop)
 
 " Tests
-map <leader>tt <Action>(RiderUnitTestRunContextAction)
-map <leader>td <Action>(RiderUnitTestDebugContextAction)
+map <leader>ur <Action>(RiderUnitTestRunContextAction)
+map <leader>ud <Action>(RiderUnitTestDebugContextAction)
 
 
 " Running
@@ -106,6 +117,10 @@ map <Leader>2 <Action>(GotoHarpoon2)
 map <Leader>3 <Action>(GotoHarpoon3)
 map <Leader>4 <Action>(GotoHarpoon4)
 map <Leader>5 <Action>(GotoHarpoon5)
+
+"close all tabs
+map <Leader>ca <Action>(CloseAllEditors)
+
 
 " Clear search highlights
 nmap <ESC> :nohlsearch<CR>
