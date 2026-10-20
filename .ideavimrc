@@ -1,5 +1,5 @@
 " Salir del modo inserción con jj
-inoremap jj <Esc>
+inoremap jk <Esc>
 
 let mapleader=" "
 nnoremap <Space> <Nop>
@@ -15,7 +15,7 @@ Plug 'justinmk/vim-sneak'            " More efficient jumps than f/F
 set scrolloff=5          " Minimal number of lines above and below the cursor
 set incsearch            " Show where search pattern typed so far matches
 set visualbell           " No bleep sound
-set which-key            " Enable Which-Key plugin
+"set which-key            " Enable Which-Key plugin
 set notimeout            " Do not hide Which-Key popup
 set hls                  " Enable search highlighting
 set ignorecase smartcase " Case-insensitive search
@@ -23,7 +23,7 @@ set relativenumber       " Relative line numbers by default
 set peekaboo             " Show contents in the registers (IDEA plugin required)
 
 " Leader maps
-map <Leader>n :set rnu!<CR>
+" map <Leader>n :set rnu!<CR>
 map <Leader>sw <Action>(SurroundWith)
 map <Leader>fm <Action>(ReformatCode)
 map <Leader>o <Action>(OptimizeImports)
@@ -41,8 +41,8 @@ map <Leader>sh <Action>(SplitHorizontally)
 map <Leader>sm <Action>(MoveEditorToOppositeTabGroup)
 
 " Git
-map <Leader>gg <Action>(TUILauncher.lazygit)
-map <Leader>gf <Action>(Git.Fetch)
+map <Leader>gg <Action>(Tool_External Tools_mylazygit)
+" map <Leader>gf <Action>(Git.Fetch)
 map <Leader>gp <Action>(Vcs.UpdateProject)
 map <Leader>gP <Action>(Vcs.Push)
 map <Leader>gco <Action>(GitCheckoutFromInputAction)
@@ -51,22 +51,37 @@ map <Leader>gb <Action>(Git.Branches)
 
 " Github copilot
 map <Leader>gci <Action>(copilot.chat.inline)
-map <Leader>gcs <Action>(copilot.chat.show)
-map <Leader>gcx <Action>(copilot.chat.hide)
+" map <Leader>gcs <Action>(copilot.chat.show)
+map gcs <Action>(ActivateGitHubCopilotChatToolWindow)
+nnoremap <leader>gn :action VcsShowNextChangeMarker<CR>
+nnoremap <leader>gp :action VcsShowPrevChangeMarker<CR>
+nnoremap <leader>gr :action Rollback<CR>
+nnoremap <leader>fn :action VcsShowNextChangeMarker<CR>
+nnoremap <leader>fp :action VcsShowPrevChangeMarker<CR>
 
+"k9s
+map <Leader>gk <Action>(Tool_External Tools_k9s)
 
-
-
+" mas de movimientos
 map gh <Action>(ShowHoverInfo)
+map gf <Action>(SelectInProjectView)
 
 " Debugging
 map <Leader>db <Action>(ToggleLineBreakpoint)
+map <Leader>dq <Action>(RiderRemoveAllLineBreakpoints)
 map <Leader>dr <Action>(Resume)
 map <Leader>dn <Action>(StepOver)
 map <Leader>di <Action>(StepInto)
 map <Leader>do <Action>(StepOut)
 map <Leader>dc <Action>(RunToCursor)
 map <Leader>dp <Action>(Stop)
+map <Leader>dm <Action>(com.jetbrains.rider.debugger.actions.RiderAttachToRemoteProcessAction)
+
+"Run - others
+map <Leader>dh <Action>(RunClass)
+
+" Build
+map <Leader>gv <Action>(RebuildStartupProject)
 
 " Tests
 map <leader>ur <Action>(RiderUnitTestRunContextAction)
@@ -79,12 +94,11 @@ map <Leader>cr <Action>(RunClass)
 
 " Finding stuff
 map <Leader>fa <Action>(GotoAction)
-map <Leader>fb <Action>(ShowBookmarks)
 map <Leader>fc <Action>(GotoClass)
 map <Leader>ff <Action>(GotoFile)
 map <Leader>fo <Action>(RecentFiles)
-map <Leader>fw <Action>(FindInPath)
 map <Leader>fs <Action>(GotoSymbol)
+map <Leader>ft <Action>(FindInPath)
 
 " Config file shortcuts
 map <Leader>src :source ~/.ideavimrc<CR>
@@ -93,6 +107,20 @@ map <Leader>grc :e ~/.ideavimrc<CR>
 " Sensible  / / toggle
 xmap <Leader>cc <Action>(CommentByLineComment)<ESC><ESC>
 nmap <Leader>cc <Action>(CommentByLineComment)k
+
+"run on ps terminal
+"vnoremap ss :action RunInTerminal.SelectionAction<CR>
+vnoremap ss :action Tool_External Tools_Run Selected PowerShell<CR>
+
+" PowerShell: ejecutar selección con ctrl+Enter
+augroup powershell_mapping
+    autocmd!
+    autocmd BufEnter *.ps1 sethandler <C-CR> n:ide i:ide v:vim
+    autocmd BufEnter *.ps1 vnoremap <C-CR> :action Tool_External Tools_Run Selected PowerShell<CR>
+
+    autocmd BufLeave *.ps1 vunmap <C-CR>
+    autocmd BufLeave *.ps1 sethandler <C-CR> a:ide
+augroup END
 
 " Switch between splits
 sethandler <c-h> a:vim
@@ -121,6 +149,11 @@ map <Leader>5 <Action>(GotoHarpoon5)
 "close all tabs
 map <Leader>ca <Action>(CloseAllEditors)
 
+"Bookmarks
+map <Leader>mm <Action>(ToggleBookmark)
+nmap ]m <Action>(GotoNextBookmark)
+nmap [m <Action>(GotoPreviousBookmark)
+map gm <Action>(ShowBookmarks)
 
 " Clear search highlights
 nmap <ESC> :nohlsearch<CR>
@@ -145,8 +178,12 @@ nmap <Leader>rm <Action>(Move)
 nmap <Leader>rc <Action>(CopyElement)
 
 " Bookmarks
-nmap m] <Action>(GotoNextBookmark)
-nmap m[ <Action>(GotoPreviousBookmark)
+nmap ]m <action>(gotonextbookmark)
+nmap [m <action>(gotopreviousbookmark)
+
+"errors
+nmap ]e <Action>(GotoNextError)
+nmap [e <Action>(GotoPreviousError)
 
 " Go to
 map gru <Action>(ShowUsages)
@@ -156,12 +193,12 @@ map grd <Action>(GotoDeclaration)
 map gri <Action>(GotoImplementation)
 map grs <Action>(GotoSuperMethod)
 map grT <Action>(GotoTest)
-map g] <Action>(VcsShowNextChangeMarker)
-map g[ <Action>(VcsShowPrevChangeMarker)
+map ]g <Action>(VcsShowNextChangeMarker)
+map [g <Action>(VcsShowPrevChangeMarker)
 
 " Switch to English in normal mode (plugin required: IdeaVimExtension)
-let keep_input_source_in_normal="com.apple.keylayout.ABC"
-set keep-english-in-normal
+"let keep_input_source_in_normal="com.apple.keylayout.ABC"
+"set keep-english-in-normal
 
 " Replace default f/F/t/T with 1-char sneak
 map f <Plug>Sneak_f
